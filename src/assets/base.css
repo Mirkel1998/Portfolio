@@ -1,86 +1,107 @@
-/* color palette from <https://github.com/vuejs/theme> */
+/* Palette: cold ash, near-black and a sickly lichen glow, with dried-blood red as the only warm note.
+   Variable names are kept from the earlier palette so existing components keep working. */
 :root {
-  --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8f8f8;
-  --vt-c-white-mute: #f2f2f2;
+  --void: #07080b;
+  --night: #0e1116;
+  --night-deep: #050608;
+  --ultramarine: #3a4d5c;
+  --cobalt: #54697a;
+  --sky: #8a9ba3;
+  --mist: #b8c2c4;
+  --cadmium: #a9b8a2;
+  --ochre: #4a5652;
+  --burnt: #c25a63;
+  --cypress: #1c2a27;
+  --canvas: #d9d6cc;
+  --canvas-deep: #1a1d23;
+  --ink: #c9c7bf;
+  --heading: #e4e1d6;
 
-  --vt-c-black: #181818;
-  --vt-c-black-soft: #222222;
-  --vt-c-black-mute: #282828;
-
-  --vt-c-indigo: #2c3e50;
-
-  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
-  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
-  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
-  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
-
-  --vt-c-text-light-1: var(--vt-c-indigo);
-  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
-  --vt-c-text-dark-1: var(--vt-c-white);
-  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+  --font-body: 'Lora', 'Georgia', serif;
 }
 
-/* semantic color variables for this project */
-:root {
-  --color-background: var(--vt-c-white);
-  --color-background-soft: var(--vt-c-white-soft);
-  --color-background-mute: var(--vt-c-white-mute);
-
-  --color-border: var(--vt-c-divider-light-2);
-  --color-border-hover: var(--vt-c-divider-light-1);
-
-  --color-heading: var(--vt-c-text-light-1);
-  --color-text: var(--vt-c-text-light-1);
-
-  --section-gap: 160px;
-}
-/* 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: var(--vt-c-black);
-    --color-background-soft: var(--vt-c-black-soft);
-    --color-background-mute: var(--vt-c-black-mute);
-
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
-
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
-  }
-}
-*/
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  font-weight: normal;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-
-
-
-
+  margin: 0;
   min-height: 100vh;
-  color: var(--color-text);
-  background: #161616;
-  transition:
-    color 0.5s,
-    background-color 0.5s;
-  line-height: 1.6;
-
-  font-family: "Inter", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  background-color: var(--void);
+  /* faint canvas weave in cold grey */
+  background-image:
+    repeating-linear-gradient(0deg, rgba(160, 175, 180, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(160, 175, 180, 0.035) 0 1px, transparent 1px 3px);
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Film grain and a vignette that closes in at the edges. Both are still, so nothing competes with reading. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
 
-.titleFont {
-  font-family: "Exo 2", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
+body::before {
+  opacity: 0.07;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.8  0 0 0 0 0.85  0 0 0 0 0.85  0 0 0 1.1 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+body::after {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* Headings carry a very faint double image, like ink that has bled through the page */
+h1,
+h2 {
+  color: var(--heading);
+  text-shadow: -1px 0 rgba(194, 90, 99, 0.2), 1px 0 rgba(120, 170, 160, 0.16);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--burnt);
+  color: var(--night-deep);
+}
+
+:focus-visible {
+  outline: 3px dashed var(--cadmium);
+  outline-offset: 3px;
+}
+
+#app {
+  min-height: 100vh;
 }

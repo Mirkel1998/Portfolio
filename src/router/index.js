@@ -3,6 +3,9 @@ import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior() {
+    return { top: 0 }
+  },
   routes: [
     {
       path: '/',
@@ -26,6 +29,11 @@ const router = createRouter({
       component: () => import('../views/ProjectsView.vue'),
     },
     {
+      path: '/paint',
+      name: 'paint',
+      component: () => import('../views/PaintView.vue'),
+    },
+    {
       path: '/artworks',
       name: 'artworks',
       // route level code-splitting
@@ -33,6 +41,11 @@ const router = createRouter({
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/ArtworksView.vue'),
     },
+    {
+      path: '/contact',
+      name: 'contact',
+      component: () => import('../views/ContactForm.vue')
+    }
   ],
 })
 
