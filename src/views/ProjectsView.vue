@@ -2,6 +2,9 @@
 import { VueperSlides, VueperSlide } from 'vueperslides'
 import 'vueperslides/dist/vueperslides.css'
 
+import { ref } from 'vue'
+
+// Import images for the first carousel
 import web_plastic_1 from '../components/images/webPlastic1.jpg'
 import web_plastic_2 from '../components/images/webPlastic2.jpg'
 import web_plastic_3 from '../components/images/webPlastic3.jpg'
@@ -65,125 +68,71 @@ const projects = [
 </script>
 
 <template>
-  <section class="projects">
-    <header class="projects-head">
-      <h1 class="brush-title">Web &amp; design</h1>
-      <p class="hand">sketches, prototypes and finished pieces</p>
-    </header>
-
-    <div class="page-wrap">
-      <article v-for="(project, index) in projects" :key="project.title" class="project" :class="{ flip: index % 2 }">
-        <div class="framed project-gallery">
-          <vueper-slides class="project-slider" fixed-height="420px" :bullets="true" :arrows="true">
-            <vueper-slide v-for="(image, i) in project.slides" :key="i" :image="image" />
-          </vueper-slides>
+  <section class="flex flex-col space-y-12">
+    <!-- First Carousel Section -->
+    <div class="flex flex-col w-full space-y-6 pb-10 pt-10">
+      <div class="w-full">
+        <vueper-slides>
+          <vueper-slide v-for="(slide, i) in slides1" :key="i" :image="slide.image">
+          </vueper-slide>
+        </vueper-slides>
+      </div>
+      <div class="w-full bg-darkGray p-5 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+          <div class="text-pinkyWhite">
+            <p><span class="font-bold">Project:</span> Semester exam</p>
+            <p><span class="font-bold">Duration:</span> 5 weeks</p>
+            <p><span class="font-bold">Period:</span> November - December 2024</p>
+            <p><span class="font-bold">Team:</span> 4 members</p>
+            <p><span class="font-bold">My contribution:</span> Concept design, brand design, graphic design, UX
+              research, website front-end development</p>
+          </div>
+          <div class="text-pinkyWhite">
+            <p><span class="font-bold">Methods:</span> Desk research, survey, interviews, user personas,
+              empathy/affinity/journey maps</p>
+            <p><span class="font-bold">Tools:</span> Photoshop, Illustrator, InDesign, Figma, HTML, CSS, Github</p>
+          </div>
         </div>
-
-        <div class="paper project-info">
-          <p class="hand">No. {{ index + 1 }}</p>
-          <h2>{{ project.title }}</h2>
-          <dl>
-            <template v-for="[label, value] in project.details" :key="label">
-              <dt>{{ label }}</dt>
-              <dd>{{ value }}</dd>
-            </template>
-          </dl>
-          <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer" class="paint-btn">
-            Visit the live site
-          </a>
-        </div>
-      </article>
+      </div>
     </div>
+
+    <!-- Second Carousel Section -->
+    <div class="flex flex-col w-full space-y-6 pb-10">
+      <div class="w-full">
+        <vueper-slides>
+          <vueper-slide v-for="(slide, i) in slides2" :key="i" :image="slide.image">
+          </vueper-slide>
+        </vueper-slides>
+      </div>
+      <div class="w-full bg-darkGray p-5 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+          <div class="text-pinkyWhite">
+            <p><span class="font-bold">Project:</span> Design and time managment</p>
+            <p><span class="font-bold">Duration:</span> 1 week</p>
+            <p><span class="font-bold">Period:</span> September 2024</p>
+            <p><span class="font-bold">Team:</span> 3 members</p>
+            <p><span class="font-bold">My contribution:</span> UI/UX design, logo design,</p>
+          </div>
+          <div class="text-pinkyWhite">
+            <p><span class="font-bold">Methods:</span> Research Wireframing, prototyping, usability testing, WBS,</p>
+            <p><span class="font-bold">Tools:</span> Figma, illustrator, photoshop, notion</p>
+          </div>
+        </div>
+        </article>
+      </div>
+
+      <div class="neon-corner">
+        <a class="neon-corner-link" href="https://avj-exam-project-2025.web.app/" target="_blank"
+          rel="noopener noreferrer">
+          <span class="neon-avatar-frame">
+            <img :src="mini_me_neon" alt="Mini Me" class="neon-avatar" />
+          </span>
+          <span class="neon-text">psssst i also made som shitty games</span>
+        </a>
+      </div>
   </section>
 </template>
 
-<style scoped>
-.projects-head {
-  text-align: center;
-  padding: 3.5rem 1rem 3rem;
-}
 
-.projects-head .hand {
-  display: block;
-  margin-top: 1rem;
-}
 
-.project {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  margin-bottom: 5rem;
-}
-
-.project.flip .project-gallery {
-  order: 2;
-}
-
-.project-gallery {
-  transform: rotate(-1deg);
-}
-
-.project.flip .project-gallery {
-  transform: rotate(1deg);
-}
-
-.project-info h2 {
-  font-size: 2rem;
-  color: var(--heading);
-  margin-bottom: 1rem;
-}
-
-dl {
-  margin: 0;
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.5rem 1.2rem;
-  font-size: 0.98rem;
-  line-height: 1.5;
-}
-
-.project-info .paint-btn {
-  margin-top: 1.4rem;
-}
-
-dt {
-  font-family: var(--font-hand);
-  font-size: 1.35rem;
-  color: var(--burnt);
-  line-height: 1.2;
-}
-
-dd {
-  margin: 0;
-}
-
-.project-slider {
-  background: var(--night-deep);
-}
-
-.project-slider :deep(.vueperslides__arrow) {
-  color: var(--cadmium);
-  filter: drop-shadow(0 0 3px var(--night-deep)) drop-shadow(0 0 2px var(--night-deep));
-}
-
-.project-slider :deep(.vueperslides__bullet .default) {
-  background: rgba(217, 214, 204, 0.6);
-  box-shadow: 0 0 0 1px var(--night-deep);
-}
-
-.project-slider :deep(.vueperslides__bullet--active .default) {
-  background: var(--cadmium);
-}
-
-@media (max-width: 860px) {
-  .project {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .project.flip .project-gallery {
-    order: 0;
-  }
-}
-</style>
+<style></style>
